@@ -23,9 +23,8 @@ This repository was generated end-to-end by **[MVP Factory](https://github.com/m
 ## ✅ What works right now
 
 - The frontend renders at **the deployed Vercel URL** as soon as Vercel finishes the first build.
-- ⚠️ The code reads 4 env var(s): `CI`, `CORS_ORIGINS`, `DATABASE_URL`, `DEMO_KEY`. These **must be set on the Vercel project** (_Settings → Environment Variables_) — otherwise the live URL will return 500 wherever those values are touched. See the *Environment variables* section below for where to obtain each.
+- ⚠️ The code reads 3 env var(s): `CORS_ORIGINS`, `DATABASE_URL`, `DEMO_KEY`. These **must be set on the Vercel project** (_Settings → Environment Variables_) — otherwise the live URL will return 500 wherever those values are touched. See the *Environment variables* section below for where to obtain each.
 - ⚠️ Storage is **SQLite running inside a serverless function — fully ephemeral**. Every cold start gets a fresh empty DB. Fine for demos; **for real users you must swap to Postgres** (see *Going to production* below).
-- ℹ️ A local `backend/` directory exists in the repo but **is not deployed** — only `api/*.py` and the Next.js frontend ship to Vercel.
 
 ## Architecture
 
@@ -87,7 +86,6 @@ Set these locally in `.env.local` **and** on the Vercel project (Settings → En
 
 | Variable | Where to get it |
 |----------|-----------------|
-| `CI` | See the code for what this should be |
 | `CORS_ORIGINS` | See the code for what this should be |
 | `DATABASE_URL` | Vercel Postgres / Neon / Supabase connection string |
 | `DEMO_KEY` | See the code for what this should be |
@@ -110,7 +108,6 @@ git clone https://github.com/malikmuhammadsaadshafiq-dev/windows-mcpnet-desktop-
 cd windows-mcpnet-desktop-4dda
 vercel link
 # Push the env vars to Vercel (run once per var, paste the value when prompted):
-vercel env add CI
 vercel env add CORS_ORIGINS
 vercel env add DATABASE_URL
 vercel env add DEMO_KEY
@@ -136,18 +133,10 @@ api/
   requirements.txt
   routes/
   seed.py
-backend/
-  pytest.ini
-  requirements-test.txt
-  tests/
 dotnet/
   README.md
   WindowsMcp/
   WindowsMcp.Tests/
-frontend/
-  package.json.test-deps
-  playwright.config.ts
-  tests/
 next-env.d.ts
 next.config.js
 package-lock.json
@@ -201,7 +190,7 @@ vercel.json
 - **Backend runs as:** Vercel Python runtime — each `api/*.py` is a stateless function
 - **No long-running server processes** — every request hits a fresh function instance.
 - **Storage:** SQLite
-- **Required env vars:** `CI`, `CORS_ORIGINS`, `DATABASE_URL`, `DEMO_KEY`
+- **Required env vars:** `CORS_ORIGINS`, `DATABASE_URL`, `DEMO_KEY`
 
 ## License
 
